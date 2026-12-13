@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Aman Singh | B.Tech AI &amp; Data Science</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Inter:wght@400;500&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --ink: #14213d;
+            --paper: #eef1f6;
+            --blue: #2f5bff;
+            --mint: #c4eedb;
+            --sun: #ffd84d;
+            --soft: #5b6478;
+            --white: #fff;
+            --head: "Bricolage Grotesque", "Trebuchet MS", sans-serif;
+            --body: "Inter", "Segoe UI", Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--paper);
+            color: var(--ink);
+            font-family: var(--body);
+            line-height: 1.65;
+            font-size: 17px
+        }
+
+        a {
+            color: inherit
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px
+        }
+
+        .wrap {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 0 24px
+        }
+
+        /* nav */
+        header {
+            position: sticky;
+            top: 0;
+            background: rgba(238, 241, 246, .92);
+            backdrop-filter: blur(8px);
+            z-index: 5;
+            border-bottom: 1px solid #d8deea
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 64px
+        }
+
+        nav b {
+            font-family: var(--head);
+            font-size: 1.15rem
+        }
+
+        nav ul {
+            display: flex;
+            gap: 22px;
+            list-style: none;
+            font-size: .95rem
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--soft)
+        }
+
+        nav a:hover {
+            color: var(--blue)
+        }
+
+        /* hero */
+        .hero {
+            padding: 72px 0 56px;
+            display: grid;
+            grid-template-columns: 1.2fr .8fr;
+            gap: 40px;
+            align-items: center
+        }
+
+        .hero h1 {
+            font-family: var(--head);
+            font-weight: 800;
+            font-size: clamp(3rem, 8vw, 5.6rem);
+            line-height: .98;
+            letter-spacing: -.03em
+        }
+
+        .hero p.role {
+            font-family: var(--head);
+            font-weight: 500;
+            font-size: 1.35rem;
+            margin: 18px 0 10px;
+            color: var(--blue)
+        }
+
+        .hero p.lead {
+            max-width: 48ch;
+            color: var(--soft)
+        }
+
+        .btns {
+            display: flex;
+            gap: 12px;
+            margin-top: 28px;
+            flex-wrap: wrap
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 999px;
+            text-decoration: none;
+            font-weight: 500;
+            border: 2px solid var(--ink);
+            transition: background .2s, color .2s
+        }
+
+        .btn.main {
+            background: var(--ink);
+            color: var(--white)
+        }
+
+        .btn.main:hover {
+            background: var(--blue);
+            border-color: var(--blue)
+        }
+
+        .btn.alt:hover {
+            background: var(--sun)
+        }
+
+        /* scatter plot: the one memorable element */
+        .plot {
+            position: relative;
+            aspect-ratio: 1;
+            background: var(--white);
+            border-radius: 22px;
+            border: 2px solid var(--ink);
+            box-shadow: 8px 8px 0 var(--ink);
+            overflow: hidden;
+            background-image: linear-gradient(#e6ebf5 1px, transparent 1px), linear-gradient(90deg, #e6ebf5 1px, transparent 1px);
+            background-size: 20% 20%
+        }
+
+        .plot i {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--blue);
+            left: var(--x);
+            bottom: var(--y)
+        }
+
+        .plot i.m {
+            background: var(--mint);
+            border: 2px solid var(--ink)
+        }
+
+        .plot i.s {
+            background: var(--sun);
+            border: 2px solid var(--ink)
+        }
+
+        .plot .line {
+            position: absolute;
+            left: 6%;
+            bottom: 14%;
+            width: 92%;
+            height: 3px;
+            background: var(--ink);
+            transform-origin: left center;
+            transform: rotate(-34deg);
+            border-radius: 3px;
+            animation: draw 1.4s .3s ease-out both
+        }
+
+        .plot small {
+            position: absolute;
+            right: 14px;
+            top: 12px;
+            font-weight: 500;
+            font-size: .85rem;
+            color: var(--soft)
+        }
+
+        @keyframes draw {
+            from {
+                transform: rotate(-34deg) scaleX(0)
+            }
+
+            to {
+                transform: rotate(-34deg) scaleX(1)
+            }
+        }
+
+        /* sections */
+        section {
+            padding: 56px 0;
+            border-top: 1px solid #d8deea
+        }
+
+        h2 {
+            font-family: var(--head);
+            font-size: 2rem;
+            letter-spacing: -.02em;
+            margin-bottom: 26px
+        }
+
+        .about {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px
+        }
+
+        .about p {
+            max-width: 60ch;
+            color: var(--soft)
+        }
+
+        .facts {
+            list-style: none;
+            display: grid;
+            gap: 12px
+        }
+
+        .facts li {
+            background: var(--white);
+            padding: 14px 18px;
+            border-radius: 14px;
+            border-left: 6px solid var(--blue)
+        }
+
+        .facts li:nth-child(2) {
+            border-color: var(--sun)
+        }
+
+        .facts li:nth-child(3) {
+            border-color: #5fd0a0
+        }
+
+        .facts b {
+            display: block;
+            font-family: var(--head)
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 18px
+        }
+
+        .skill {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 22px
+        }
+
+        .skill h3 {
+            font-family: var(--head);
+            margin-bottom: 10px
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px
+        }
+
+        .tags span {
+            background: var(--mint);
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: .88rem
+        }
+
+        .projects {
+            display: grid;
+            gap: 20px
+        }
+
+        .proj {
+            background: var(--white);
+            border: 2px solid var(--ink);
+            border-radius: 18px;
+            padding: 26px;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 8px 24px;
+            transition: transform .2s
+        }
+
+        .proj:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 6px 6px 0 var(--ink)
+        }
+
+        .proj h3 {
+            font-family: var(--head);
+            font-size: 1.3rem
+        }
+
+        .proj p {
+            color: var(--soft);
+            grid-column: 1
+        }
+
+        .proj .tags {
+            grid-column: 1;
+            margin-top: 6px
+        }
+
+        .proj a {
+            grid-row: 1;
+            grid-column: 2;
+            align-self: start;
+            font-weight: 500;
+            color: var(--blue)
+        }
+
+        .timeline {
+            border-left: 3px solid var(--ink);
+            padding-left: 22px;
+            display: grid;
+            gap: 22px
+        }
+
+        .timeline b {
+            font-family: var(--head)
+        }
+
+        .timeline span {
+            color: var(--soft);
+            display: block
+        }
+
+        .contact {
+            text-align: center
+        }
+
+        .contact p {
+            color: var(--soft);
+            margin-bottom: 22px
+        }
+
+        footer {
+            padding: 28px 0;
+            text-align: center;
+            color: var(--soft);
+            font-size: .9rem;
+            border-top: 1px solid #d8deea
+        }
+
+        @media(max-width:780px) {
+
+            .hero,
+            .about {
+                grid-template-columns: 1fr
+            }
+
+            .plot {
+                max-width: 360px
+            }
+
+            nav ul {
+                gap: 14px;
+                font-size: .85rem
+            }
+
+            .proj {
+                grid-template-columns: 1fr
+            }
+
+            .proj a {
+                grid-row: auto;
+                grid-column: 1
+            }
+        }
+
+        @media(prefers-reduced-motion:reduce) {
+            .plot .line {
+                animation: none
+            }
+
+            html {
+                scroll-behavior: auto
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap">
+            <nav>
+                <b> Welcome to My Portpolio </b>
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <div class="hero">
+            <div>
+                <h1>AMAN SINGH</h1>
+                <p class="role">B.Tech student- AI &amp; Data Science</p>
+                <p class="lead">I turn messy data into models that make decisions. Right now I am learning machine
+                    learning by building small, real projects.</p>
+                <div class="btns">
+                    <a class="btn main" href="#projects">See my projects</a>
+                    <a class="btn alt" href="#contact">Get in touch</a>
+                </div>
+            </div>
+            <div class="plot" role="img" aria-label="Scatter plot with a rising trend line">
+                <small>learning curve</small>
+                <i style="--x:12%;--y:18%"></i><i class="m" style="--x:22%;--y:30%"></i><i style="--x:30%;--y:26%"></i>
+                <i class="s" style="--x:40%;--y:46%"></i><i style="--x:50%;--y:44%"></i><i class="m"
+                    style="--x:58%;--y:60%"></i>
+                <i style="--x:68%;--y:58%"></i><i class="s" style="--x:76%;--y:74%"></i><i style="--x:86%;--y:72%"></i>
+                <div class="line"></div>
+            </div>
+        </div>
+
+        <section id="about">
+            <h2>About me</h2>
+            <div class="about">
+                <p>I am a B.Tech student in Artificial Intelligence and Data Science. I like finding patterns in data,
+                    training models, and explaining the results in plain language. I am looking for internships where I
+                    can work on real data problems and learn from a team.</p>
+                <ul class="facts">
+                    <li><b>Degree</b>B.Tech, AI &amp; Data Science</li>
+                    <li><b>Interests</b>Machine learning, data analysis, web development</li>
+                    <li><b>College</b>IIMT College, Greater Noida</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills">
+                <div class="skill">
+                    <h3>Programming</h3>
+                    <div class="tags"><span>Python</span><span>C++</span><span>SQL</span></div>
+                </div>
+                <div class="skill">
+                    <h3>Data and ML</h3>
+                    <div class="tags">
+                        <span>NumPy</span><span>Pandas</span><span>Scikit-learn</span><span>Matplotlib</span></div>
+                </div>
+                <div class="skill">
+                    <h3>Web</h3>
+                    <div class="tags"><span>HTML</span><span>CSS</span></div>
+                </div>
+                <div class="skill">
+                    <h3>Tools</h3>
+                    <div class="tags"><span>Git</span><span>GitHub</span><span>Jupyter</span></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="projects">
+            <h2>Projects</h2>
+            <div class="projects">
+                <article class="proj">
+                    <h3>Zomato-website</h3>
+                    <a href="https://zomato-website2.vercel.app/">View on GitHub</a>
+                    <p>A regression model that estimates house prices from area, rooms and location. Compared linear
+                        regression and random forest.</p>
+                    <div class="tags"><span>Python</span><span>HTML</span><span>CSS</span></div>
+                </article>
+                <article class="proj">
+                    <h3>Student Management Result</h3>
+                    <a href="https://mini-project-beta-orpin-57.vercel.app">View on GitHub</a>
+                    <p>Cleaned a student marks dataset and built charts that show which habits link to better results.
+                    </p>
+                    <div class="tags"><span>HTML</span><span>CSS</span><span>Data analysis</span></div>
+                </article>
+                <article class="proj">
+                    <h3>PORTFOLIO</h3>
+                    <a href="https://project-drab-zeta-23.vercel.app/">View on GitHub</a>
+                    <p>Classifies SMS messages as spam or not spam using text features and a Naive Bayes model.</p>
+                    <div class="tags"><span>Python</span><span>HTML</span><span>CSS</span></div>
+                </article>
+            </div>
+        </section>
+
+        <section id="education">
+            <h2>Education</h2>
+            <div class="timeline">
+                <div><b>B.Tech, Artificial Intelligence &amp; Data Science</b><span>IIMT College, Greater Noida UP | 2025
+                        to 2029</span></div>
+                <div><b>Class XII</b><span>RD Inter College, Jaithra, Etah UP| 2025</span></div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Let's talk</h2>
+            <p>Open to internships and project collaborations.<br> <a
+                <br>Phone: <a
+                    href="tel:+919368549431">+91 93685 49431</a></p>
+            <div class="btns" style="justify-content:center">
+                <a class="btn main" href="https://mail.google.com/mail/?view=cm&fs=1&to=amanrathore9368549431@gmail.com"
+                    target="_blank" rel="noopener">Email me</a>
+                <a class="btn alt" href="https://www.linkedin.com/in/aman-singh-807a61420" target="_blank"
+                    rel="noopener">LinkedIn</a>
+                <a class="btn alt" href="#">GitHub</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>&copy; 2026 AMAN SINGH</footer>
+</body>
+
+</html>
